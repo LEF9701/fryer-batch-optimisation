@@ -36,24 +36,9 @@ For a quick check use 20 replications. For CMake, run `cmake -S . -B build && cm
 
 ## The 15-second rule
 
-```mermaid
-flowchart TD
-    A["Fried ticket arrives"] --> B["Append portions to FIFO and record arrival time"]
-    B --> C{"Fryer busy?"}
-    C -->|Yes| D["Keep orders pending until the batch finishes"]
-    D --> E{"Eight or more portions pending?"}
-    C -->|No| E
-    E -->|No| F{"15 seconds since latest fried ticket?"}
-    F -->|No| G["Wait for another fried ticket or timeout"]
-    G -->|New ticket| B
-    G -->|Timeout| H["Load up to eight portions in FIFO order"]
-    E -->|Yes| H
-    F -->|Yes| H
-    H --> I["Fry together for 180 seconds and unload"]
-    I --> J{"Pending portions?"}
-    J -->|Yes| E
-    J -->|No| K["Idle until next fried ticket"]
-```
+<p align="center">
+  <img src="examples/dispatch.svg" width="740" alt="Fryer scheduling flowchart showing the FIFO queue, batch capacity, 15-second timer and frying cycle">
+</p>
 
 ## Five policies at 36 tickets per hour
 
