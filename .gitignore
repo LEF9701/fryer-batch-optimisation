@@ -1,0 +1,6 @@
+/build/
+/fryer
+/fryer_tests
+/runs.csv
+/summary.csv
+.DS_Store
